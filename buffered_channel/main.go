@@ -11,7 +11,6 @@ func emailSender(emailChan chan string, done chan bool){
 
 	defer func(){
 		done<-true
-		<-emailChan
 	}()
 
 	for email := range emailChan{
@@ -25,6 +24,8 @@ func main(){
 	emailChan := make(chan string, 10)
 	done := make(chan bool)
 
+	fmt.Println("email sending")
+
     for i:=0; i<10;i++{
 		emailChan<-fmt.Sprintf("%d@gmail.com",i)
 		time.Sleep(1*time.Second)
@@ -34,5 +35,6 @@ func main(){
 
 	fmt.Println("All emails sent successfully")
 
+	close(emailChan)
 	<-done
 }
